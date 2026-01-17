@@ -1,0 +1,3 @@
+.env
+faiss/faiss_index*
+result_iter/*
