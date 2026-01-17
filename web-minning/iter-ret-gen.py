@@ -340,7 +340,7 @@ if __name__ == "__main__":
     # print(f"API Key: {api_key}")
     iter_ret_gen = IterRetGen(my_config, my_documents, api_key=api_key)
     
-    # Run
+    # Run - Test với 1 item đầu tiên thôi
     with open(
         'web-minning\multi_hop_ihanoi_v1.0.json',
         'r',
@@ -348,17 +348,29 @@ if __name__ == "__main__":
     ) as f:
         data = json.load(f)
 
-    for i,item in enumerate(data):
-        with open(f'result_iter/result_{i}.json', 'w') as f:
-            query = item['multi_hop_question']
-            result = iter_ret_gen.solve(query)
-            print(f"Final Answer: {result['final_answer']}")
-            print(f"Time Taken: {result['latency']:.2f}s")
-            item['final_answer'] = result['final_answer']
-            item['latency'] = result['latency']
-            json.dump(item, f, indent=4, ensure_ascii=False)
-    # query = "Cơ quan chịu trách nhiệm cấp phép triển lãm và phản hồi bằng văn bản trong vòng 15 ngày làm việc đối với các trường hợp phức tạp thì cần bao lâu để xem xét cấp phép cho người nước ngoài nghiên cứu, sưu tầm, tư liệu hóa di sản văn hóa phi vật thể?"
-    # result = iter_ret_gen.solve(query)
+    # Chỉ test với item đầu tiên
+    item = data[0]
+    query = item['multi_hop_question']
+    print(f"Testing with query: {query[:100]}...")
     
-    # print(f"Final Answer: {result['final_answer']}")
-    # print(f"Time Taken: {result['latency']:.2f}s")
+    result = iter_ret_gen.solve(query)
+    print(f"\nFinal Answer: {result['final_answer']}")
+    print(f"Time Taken: {result['latency']:.2f}s")
+    
+    # Lưu kết quả
+    item['final_answer'] = result['final_answer']
+    item['latency'] = result['latency']
+    os.makedirs('result_iter', exist_ok=True)
+    with open('result_iter/result_0.json', 'w', encoding='utf-8') as f:
+        json.dump(item, f, indent=4, ensure_ascii=False)
+    
+    # Uncomment để chạy tất cả items:
+    # for i,item in enumerate(data):
+    #     with open(f'result_iter/result_{i}.json', 'w', encoding='utf-8') as f:
+    #         query = item['multi_hop_question']
+    #         result = iter_ret_gen.solve(query)
+    #         print(f"Final Answer: {result['final_answer']}")
+    #         print(f"Time Taken: {result['latency']:.2f}s")
+    #         item['final_answer'] = result['final_answer']
+    #         item['latency'] = result['latency']
+    #         json.dump(item, f, indent=4, ensure_ascii=False)
