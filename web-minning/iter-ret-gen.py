@@ -157,88 +157,168 @@ class LLMGenerator:
         self.logger.debug(f"Generated response length: {len(generated_text)} characters")
         return generated_text
 
-# --- Core Logic: ITER-RETGEN Class ---
-class IterRetGen:
+# --- Core Logic: SELF-ASK Class ---
+class SelfAsk:
     def __init__(self, config: IterRetGenConfig, documents: List[str], api_key: str):
         self.logger = logging.getLogger(__name__)
         self.config = config
-        self.logger.info(f"Initializing IterRetGen with {len(documents)} documents, max_iterations={config.max_iterations}")
+        self.logger.info(f"Initializing SelfAsk with {len(documents)} documents")
         self.retriever = VectorDatabase(config, documents)
         self.llm = LLMGenerator(config, api_key)
-        self.logger.info("IterRetGen initialized successfully")
+        
+        # Self-Ask prompt template (few-shot examples)
+        self.prompt_template = ['''Question: Ai sống lâu hơn, Muhammad Ali hay Alan Turing?
+Are follow up questions needed here: Yes.
+Follow up: Muhammad Ali mất khi bao nhiêu tuổi?
+Intermediate answer: Muhammad Ali mất khi 74 tuổi.
+Follow up: Alan Turing mất khi bao nhiêu tuổi?
+Intermediate answer: Alan Turing mất khi 41 tuổi.
+So the final answer is: Muhammad Ali
 
-    def _construct_prompt(self, query: str, context: List[str]) -> str:
-        # Chain-of-Thought Prompt structure inspired by paper [cite: 515]
-        context_str = "\n".join([f"[{i+1}] {doc}" for i, doc in enumerate(context)])
-        return f"""
-Answer the question based on the context provided. 
-Reason step-by-step before providing the final answer.
+Question: Người sáng lập craigslist sinh năm nào?
+Are follow up questions needed here: Yes.
+Follow up: Ai là người sáng lập craigslist?
+Intermediate answer: Craigslist được sáng lập bởi Craig Newmark.
+Follow up: Craig Newmark sinh năm nào?
+Intermediate answer: Craig Newmark sinh ngày 6 tháng 12 năm 1952.
+So the final answer is: 6 tháng 12 năm 1952
 
-Context:
-{context_str}
+Question: Ai là ông ngoại của George Washington?
+Are follow up questions needed here: Yes.
+Follow up: Mẹ của George Washington là ai?
+Intermediate answer: Mẹ của George Washington là Mary Ball Washington.
+Follow up: Cha của Mary Ball Washington là ai?
+Intermediate answer: Cha của Mary Ball Washington là Joseph Ball.
+So the final answer is: Joseph Ball
 
-Question: {query}
+Question: ''', 
+'''
+Are follow up questions needed here:''', ]
+        
+        self.intermediate = "\nIntermediate answer:"
+        self.followup = "Follow up:"
+        self.finalans = '\nSo the final answer is:'
+        
+        self.logger.info("SelfAsk initialized successfully")
 
-Let's think step by step. Answer in Vietnamese.
-"""
+    def _get_answer_from_search(self, question: str) -> Optional[str]:
+        """Search for answer using vector database"""
+        retrieved_docs = self.retriever.search(question, k=3)
+        if retrieved_docs:
+            # Return the most relevant document as answer
+            # In practice, you might want to extract a more concise answer
+            return retrieved_docs[0]
+        return None
+
+    def _extract_question(self, text: str) -> str:
+        """Extract follow-up question from LLM response"""
+        if '\n' not in text:
+            last_line = text
+        else:
+            last_line = text.split('\n')[-1]
+        
+        if ':' not in last_line:
+            return last_line.strip()
+        else:
+            after_colon = last_line.split(':')[-1].strip()
+            if after_colon.startswith(' '):
+                after_colon = after_colon[1:]
+            return after_colon
+
+    def _get_last_line(self, text: str) -> str:
+        """Get the last line of text"""
+        if '\n' not in text:
+            return text
+        else:
+            return text.split('\n')[-1]
 
     def solve(self, query: str) -> Dict[str, Any]:
         start_time = time.time()
-        self.logger.info(f"Starting solve for query: '{query}'")
+        self.logger.info(f"Starting SelfAsk solve for query: '{query}'")
         
-        # --- Iteration 0: Initial Retrieval ---
-        # Query = Original Question
-        self.logger.info("Iteration 0: Initial retrieval")
-        current_context = self.retriever.search(query)
-        self.logger.info(f"Retrieved {len(current_context)} documents in initial retrieval")
+        # Build initial prompt
+        cur_prompt = self.prompt_template[0] + query + self.prompt_template[1]
+        self.logger.debug(f"Initial prompt length: {len(cur_prompt)} characters")
         
-        # Initial Generation
-        prompt = self._construct_prompt(query, current_context)
-        current_generation = self.llm.generate(prompt)
-        self.logger.info(f"Iteration 0: Generated initial answer (length: {len(current_generation)} chars)")
+        # First call to determine if follow-up questions are needed
+        # Stop at intermediate answer to get the first response
+        ret_text = self.llm.generate(cur_prompt)
+        self.logger.info(f"Initial response: {ret_text[:200]}...")
         
-        all_generations = [current_generation]
+        all_followups = []
+        all_intermediate_answers = []
         
-        # --- Iteration 1 to T: Iterative Retrieval-Generation ---
-        # The loop runs T times. Paper recommends T=2.
-        for t in range(1, self.config.max_iterations + 1):
-            self.logger.info(f"Iteration {t}/{self.config.max_iterations}: Starting retrieval-generation")
+        # Loop while there are follow-up questions
+        iteration = 0
+        max_iterations = 10  # Safety limit
+        
+        while self.followup in self._get_last_line(ret_text) and iteration < max_iterations:
+            iteration += 1
+            self.logger.info(f"Follow-up iteration {iteration}")
             
-            # NEW QUERY: Concatenate original query + previous generation
-            # This is the key "Synergy" step described in Eq (1) [cite: 59, 125]
-            augmented_query = f"{query} {current_generation}"
-            self.logger.debug(f"Augmented query length: {len(augmented_query)} characters")
+            # Add the response to prompt
+            cur_prompt += ret_text
             
-            # Retrieve using augmented query
-            new_docs = self.retriever.search(augmented_query)
-            self.logger.info(f"Iteration {t}: Retrieved {len(new_docs)} new documents")
+            # Extract follow-up question
+            followup_question = self._extract_question(ret_text)
+            self.logger.info(f"Follow-up question: {followup_question}")
+            all_followups.append(followup_question)
             
-            # Combine old and new context.
-            # The paper emphasizes processing "all retrieved knowledge as a whole" [cite: 14]
-            # We use a set to avoid duplicates while maintaining order
-            combined_context = list(dict.fromkeys(current_context + new_docs))
-            self.logger.info(f"Iteration {t}: Combined context size: {len(combined_context)} documents (was {len(current_context)})")
+            # Search for answer using vector database
+            external_answer = self._get_answer_from_search(followup_question)
             
-            # Generate new response
-            prompt = self._construct_prompt(query, combined_context)
-            current_generation = self.llm.generate(prompt)
-            self.logger.info(f"Iteration {t}: Generated answer (length: {len(current_generation)} chars)")
-            
-            all_generations.append(current_generation)
-            current_context = combined_context
-
+            if external_answer is not None:
+                # Truncate if too long to avoid token limits
+                if len(external_answer) > 500:
+                    external_answer = external_answer[:500] + "..."
+                cur_prompt += self.intermediate + ' ' + external_answer + '.'
+                self.logger.info(f"Found intermediate answer: {external_answer[:100]}...")
+                all_intermediate_answers.append(external_answer)
+                
+                # Continue generation (will stop at next intermediate or followup)
+                ret_text = self.llm.generate(cur_prompt)
+            else:
+                # No answer found, add empty intermediate and continue
+                self.logger.warning(f"No answer found for: {followup_question}")
+                cur_prompt += self.intermediate
+                ret_text = self.llm.generate(cur_prompt)
+        
+        # Add final response to prompt
+        cur_prompt += ret_text
+        
+        # Ensure final answer is present
+        if self.finalans not in ret_text:
+            cur_prompt += self.finalans
+            ret_text = self.llm.generate(cur_prompt)
+            cur_prompt += ret_text
+        
+        # Extract final answer
+        final_answer = self._extract_final_answer(cur_prompt)
+        
         end_time = time.time()
         latency = end_time - start_time
         
-        self.logger.info(f"Solve completed in {latency:.2f}s. Final context: {len(current_context)} documents, "
-                        f"Total generations: {len(all_generations)}")
+        self.logger.info(f"SelfAsk completed in {latency:.2f}s. Follow-ups: {len(all_followups)}")
         
         return {
-            "final_answer": current_generation,
-            "all_generations": all_generations,
-            "latency": latency,
-            "final_context": current_context
+            "final_answer": final_answer,
+            "full_response": cur_prompt,
+            "followup_questions": all_followups,
+            "intermediate_answers": all_intermediate_answers,
+            "latency": latency
         }
+    
+    def _extract_final_answer(self, full_text: str) -> str:
+        """Extract the final answer from the full response"""
+        if self.finalans in full_text:
+            parts = full_text.split(self.finalans)
+            if len(parts) > 1:
+                answer = parts[-1].strip()
+                # Clean up the answer
+                if answer.endswith('.'):
+                    answer = answer[:-1]
+                return answer
+        return full_text.split('\n')[-1].strip()
 
 # --- Evaluation Metrics ---
 class Evaluator:
@@ -335,10 +415,12 @@ if __name__ == "__main__":
     
     # Initialize
     # Replace with your actual API key
-    # iter_ret_gen = IterRetGen(my_config, my_documents, api_key="YOUR_GEMINI_KEY")
     api_key = os.getenv("GEMINI_API_KEY")
-    # print(f"API Key: {api_key}")
-    iter_ret_gen = IterRetGen(my_config, my_documents, api_key=api_key)
+    if not api_key:
+        raise ValueError("GEMINI_API_KEY environment variable not set. Please set it in your .env file.")
+    
+    # Use SelfAsk instead of IterRetGen
+    self_ask = SelfAsk(my_config, my_documents, api_key=api_key)
     
     # Run - Test với 1 item đầu tiên thôi
     with open(
@@ -349,28 +431,36 @@ if __name__ == "__main__":
         data = json.load(f)
 
     # Chỉ test với item đầu tiên
-    item = data[0]
+    item = data[1]
     query = item['multi_hop_question']
     print(f"Testing with query: {query[:100]}...")
     
-    result = iter_ret_gen.solve(query)
+    result = self_ask.solve(query)
     print(f"\nFinal Answer: {result['final_answer']}")
+    print(f"Follow-up questions: {len(result['followup_questions'])}")
+    for i, q in enumerate(result['followup_questions'], 1):
+        print(f"  {i}. {q}")
     print(f"Time Taken: {result['latency']:.2f}s")
     
     # Lưu kết quả
     item['final_answer'] = result['final_answer']
     item['latency'] = result['latency']
+    item['followup_questions'] = result['followup_questions']
+    item['intermediate_answers'] = result['intermediate_answers']
     os.makedirs('result_iter', exist_ok=True)
     with open('result_iter/result_0.json', 'w', encoding='utf-8') as f:
         json.dump(item, f, indent=4, ensure_ascii=False)
     
     # Uncomment để chạy tất cả items:
     # for i,item in enumerate(data):
+    #     query = item['multi_hop_question']
+    #     result = self_ask.solve(query)
+    #     print(f"Final Answer: {result['final_answer']}")
+    #     print(f"Time Taken: {result['latency']:.2f}s")
+    #     item['final_answer'] = result['final_answer']
+    #     item['latency'] = result['latency']
+    #     item['followup_questions'] = result['followup_questions']
+    #     item['intermediate_answers'] = result['intermediate_answers']
+    #     os.makedirs('result_iter', exist_ok=True)
     #     with open(f'result_iter/result_{i}.json', 'w', encoding='utf-8') as f:
-    #         query = item['multi_hop_question']
-    #         result = iter_ret_gen.solve(query)
-    #         print(f"Final Answer: {result['final_answer']}")
-    #         print(f"Time Taken: {result['latency']:.2f}s")
-    #         item['final_answer'] = result['final_answer']
-    #         item['latency'] = result['latency']
     #         json.dump(item, f, indent=4, ensure_ascii=False)
