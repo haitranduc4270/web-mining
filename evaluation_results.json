@@ -1,0 +1,499 @@
+{
+  "total_results": 30,
+  "metrics": {
+    "answer_task": {
+      "accuracy": 0.23333333333333334,
+      "exact_match": 0.23333333333333334,
+      "f1_score": 0.4019060594671518,
+      "acc_dagger": 0.3333333333333333
+    },
+    "retrieval_task": {
+      "recall_at_3": 0.5333333333333333
+    },
+    "performance": {
+      "avg_latency": 3.5053151766459147
+    }
+  },
+  "detailed_results": [
+    {
+      "result_id": 0,
+      "question": "Đối với cơ quan cấp phép triển lãm, nếu các trường hợp phức tạp cần Hội đồng thẩm định được phản hồi trong 15 ngày làm việc, thì cơ quan đó cần bao lâu để cấp phép cho người nước ngoài nghiên cứu, sưu tầm, tư liệu hóa di sản văn hóa phi vật thể?",
+      "ground_truth": "20 ngày làm việc",
+      "prediction": "20 ngày làm việc",
+      "answer_metrics": {
+        "accuracy": 1.0,
+        "em": true,
+        "f1": 1.0,
+        "acc_dagger": 1
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 1.0
+      },
+      "latency": 4.5436835289001465
+    },
+    {
+      "result_id": 1,
+      "question": "Ngoài việc tiếp nhận, thẩm định và cấp giấy chứng nhận hoạt động nghiên cứu và phát triển công nghệ cao, cơ quan hành chính cấp tỉnh còn có trách nhiệm thực hiện thủ tục hành chính nào liên quan đến việc công nhận khu vực biển?",
+      "ground_truth": "Công nhận khu vực biển cấp tỉnh",
+      "prediction": "Ngoài việc tiếp nhận, thẩm định và cấp giấy chứng nhận hoạt động nghiên cứu và phát triển công nghệ cao, cơ quan hành chính cấp tỉnh còn có trách nhiệm thực hiện thủ tục hành chính về việc công nhận khu vực biển",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0.2745098039215686,
+        "acc_dagger": 1
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 0.0
+      },
+      "latency": 0.9157547950744629
+    },
+    {
+      "result_id": 2,
+      "question": "Một thực thể được cấp Giấy chứng nhận đăng ký doanh nghiệp phải nộp bao nhiêu tiền phí để công bố nội dung đăng ký?",
+      "ground_truth": "100.000 Đồng",
+      "prediction": "Tài liệu không đề cập đến phí công bố nội dung đăng ký",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 0.0
+      },
+      "latency": 2.1796536445617676
+    },
+    {
+      "result_id": 3,
+      "question": "Đối với loại giấy phép quan trọng cần thiết cho việc thông quan hóa chất đặc biệt, thời gian cấp lại là bao lâu?",
+      "ground_truth": "5 Ngày làm việc",
+      "prediction": "5 ngày làm việc",
+      "answer_metrics": {
+        "accuracy": 1.0,
+        "em": true,
+        "f1": 1.0,
+        "acc_dagger": 1
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 1.0
+      },
+      "latency": 2.4398226737976074
+    },
+    {
+      "result_id": 4,
+      "question": "Điều khoản cụ thể nào của nghị định sẽ được sửa đổi, bổ sung bởi Nghị định số 239/2025/NĐ-CP, quy định cơ sở pháp lý cho việc điều chỉnh dự án đầu tư theo bản án, quyết định của tòa án hoặc trọng tài?",
+      "ground_truth": "Khoản 3 Điều 54",
+      "prediction": "Chi tiết thủ tục hành chính",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 0.0
+      },
+      "latency": 4.353815317153931
+    },
+    {
+      "result_id": 5,
+      "question": "Đối với tổ chức chuyên nhập khẩu và sản xuất phương tiện vận tải có động cơ, đồng thời nộp hồ sơ đề nghị cấp giấy phép nhập khẩu theo hạn ngạch thuế quan, thủ tục hành chính nào phê duyệt kế hoạch sản xuất phương tiện vận tải có động cơ hàng năm của họ?",
+      "ground_truth": "Phê duyệt Kế hoạch sản xuất phương tiện vận tải có động cơ hàng năm của Liên doanh giữa Việt Nam và Liên bang Nga",
+      "prediction": "Phê duyệt Kế hoạch sản xuất phương tiện vận tải có động cơ hàng năm của Liên doanh giữa Việt Nam và Liên bang Nga",
+      "answer_metrics": {
+        "accuracy": 1.0,
+        "em": true,
+        "f1": 1.0,
+        "acc_dagger": 1
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 1.0
+      },
+      "latency": 3.810161828994751
+    },
+    {
+      "result_id": 6,
+      "question": "Theo thông tư hướng dẫn thủ tục kê khai thuế cho nhà thầu nước ngoài nộp thuế thu nhập doanh nghiệp theo tỷ lệ phần trăm doanh thu, mẫu đơn nào được dùng để đề nghị miễn hoặc giảm thuế cho các công ty vận tải nước ngoài?",
+      "ground_truth": "Mẫu số 01/HTQT",
+      "prediction": "Không có mẫu đơn cụ thể được đề cập trong đoạn trích",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0.13333333333333333,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 1.0
+      },
+      "latency": 3.7073652744293213
+    },
+    {
+      "result_id": 7,
+      "question": "Một cơ sở kinh doanh dịch vụ chăm sóc sức khỏe phải trả bao nhiêu tiền để được phép phục vụ khách du lịch?",
+      "ground_truth": "1.000.000 Đồng",
+      "prediction": "Không có thông tin về chi phí trong tài liệu được cung cấp",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 1.0
+      },
+      "latency": 2.5490567684173584
+    },
+    {
+      "result_id": 8,
+      "question": "Để được cấp Giấy chứng nhận đủ điều kiện kinh doanh hoạt động thể thao cho môn có yêu cầu sàn tập ít nhất 08m x 08m, trần cao tối thiểu 03m và cường độ âm thanh từ 90dBA trở lên, mức phí phải nộp là bao nhiêu?",
+      "ground_truth": "1.000.000 Đồng",
+      "prediction": "Không có thông tin về mức phí trong tài liệu được cung cấp",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 0.0
+      },
+      "latency": 2.4621899127960205
+    },
+    {
+      "result_id": 9,
+      "question": "Một loại hình văn phòng phải đăng ký hoạt động trong vòng 20 ngày làm việc kể từ ngày quyết định thành lập có hiệu lực. Vậy, thời hạn giải quyết thủ tục thành lập của loại hình văn phòng này là bao lâu kể từ khi nhận đủ hồ sơ hợp lệ?",
+      "ground_truth": "30 ngày làm việc",
+      "prediction": "7 ngày làm việc",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0.75,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 0.0
+      },
+      "latency": 2.035630702972412
+    },
+    {
+      "result_id": 10,
+      "question": "Một trung tâm giáo dục thường xuyên có thể được công nhận chất lượng ở những cấp độ nào?",
+      "ground_truth": "Cấp độ 1, Cấp độ 2, Cấp độ 3",
+      "prediction": "Cấp Tỉnh",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0.1818181818181818,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 0.0
+      },
+      "latency": 3.488236904144287
+    },
+    {
+      "result_id": 11,
+      "question": "Thủ tục hành chính nào chịu trách nhiệm phê duyệt phương án bảo đảm an toàn hàng hải cho các công trình mà nếu hoạt động không đúng quy định hoặc ảnh hưởng đến an ninh quốc phòng, an toàn hàng không có thể bị đóng cửa?",
+      "ground_truth": "Phê duyệt phương án bảo đảm an toàn hàng hải",
+      "prediction": "Bộ Giao thông vận tải",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 0.0
+      },
+      "latency": 2.20516037940979
+    },
+    {
+      "result_id": 12,
+      "question": "Bản tóm tắt tình hình chuẩn bị các điều kiện kinh doanh hoạt động thể thao theo Mẫu số 03, được ban hành kèm theo nghị định của Chính phủ ngày 29 tháng 4 năm 2019 quy định chi tiết một số điều của Luật Thể dục, thể thao, là thành phần hồ sơ bắt buộc cho thủ tục hành chính cụ thể nào?",
+      "ground_truth": "Thủ tục cấp Giấy chứng nhận đủ điều kiện kinh doanh hoạt động thể thao đối với môn Yoga",
+      "prediction": "Thủ tục cấp Giấy chứng nhận đủ điều kiện kinh doanh hoạt động thể thao",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0.8823529411764706,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 0.0
+      },
+      "latency": 4.1095545291900635
+    },
+    {
+      "result_id": 13,
+      "question": "Thủ tục hành chính nào mà cơ quan chịu trách nhiệm xử lý hồ sơ gia hạn phê duyệt mẫu phương tiện đo thực hiện cho các tổ chức nước ngoài muốn chỉ định lại hoặc thay đổi phạm vi, lĩnh vực được chỉ định?",
+      "ground_truth": "Thủ tục chỉ định lại, thay đổi, bổ sung phạm vi, lĩnh vực được chỉ định tổ chức đánh giá sự phù hợp nước ngoài",
+      "prediction": "Thủ tục chỉ định lại, thay đổi, bổ sung phạm vi, lĩnh vực được chỉ định tổ chức đánh giá sự phù hợp nước ngoài",
+      "answer_metrics": {
+        "accuracy": 1.0,
+        "em": true,
+        "f1": 1.0,
+        "acc_dagger": 1
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 1.0
+      },
+      "latency": 2.6654202938079834
+    },
+    {
+      "result_id": 14,
+      "question": "Một loại giấy chứng nhận dành cho trung tâm đổi mới sáng tạo có quy định về hồ sơ cấp lại. Vậy, để được cấp giấy chứng nhận đó lần đầu, hồ sơ cần có tài liệu nào để giải thích chi tiết về trung tâm?",
+      "ground_truth": "Thuyết minh trung tâm đổi mới sáng tạo",
+      "prediction": "Để được cấp giấy chứng nhận đó lần đầu, hồ sơ cần có tài liệu để giải thích chi tiết về trung tâm",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0.12903225806451613,
+        "acc_dagger": 1
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 1.0
+      },
+      "latency": 3.9567039012908936
+    },
+    {
+      "result_id": 15,
+      "question": "Để được cấp giấy chứng nhận theo Mẫu số 12 tại Phụ lục 6 Nghị định số 133/2025/NĐ-CP, hồ sơ cần những tài liệu cụ thể nào?",
+      "ground_truth": "Đơn đề nghị cấp Giấy chứng nhận đủ điều kiện hoạt động dịch vụ đánh giá công nghệ; Quyết định thành lập tổ chức, giấy chứng nhận đăng ký doanh nghiệp hoặc giấy chứng nhận đăng ký đầu tư; Danh sách các chuyên gia đánh giá công nghệ; Tóm tắt kinh nghiệm hoạt động đánh giá công nghệ của chuyên gia; Tài liệu thuyết minh phương pháp, quy trình đánh giá công nghệ",
+      "prediction": "Hồ sơ cần những tài liệu cụ thể nào để được cấp giấy chứng nhận theo Mẫu số 12 tại Phụ lục 6 Nghị định số 133/2025/NĐ-CP?",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0.16,
+        "acc_dagger": 1
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 0.0
+      },
+      "latency": 3.8218836784362793
+    },
+    {
+      "result_id": 16,
+      "question": "Cơ quan có địa chỉ chính thức tại 115 Trần Duy Hưng, Trung Hòa, Cầu Giấy, Hà Nội, và chịu trách nhiệm xử lý hồ sơ cấp phép trạm mặt đất của phóng viên nước ngoài, tổ chức việc mở hồ sơ thi tuyển quyền sử dụng băng tần trong thủ tục hành chính nào?",
+      "ground_truth": "Cấp sửa đổi, bổ sung giấy phép kinh doanh dịch vụ viễn thông, cấp giấy phép sử dụng băng tần thông qua thi tuyển quyền sử dụng tần số vô tuyến điện đối với tổ chức đã được cấp giấy phép kinh doanh dịch vụ viễn thông sử dụng băng tần (giấy phép viễn thông còn hiệu lực)",
+      "prediction": "Cấp Giấy phép sử dụng tần số và thiết bị vô tuyến điện đối với đài trái đất của phóng viên nước ngoài đi theo phục vụ đoàn sử dụng dịch vụ thông tin vệ tinh của nước ngoài hoặc các tổ chức quốc tế về thông tin vệ tinh",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0.38888888888888884,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 0.0
+      },
+      "latency": 4.685497283935547
+    },
+    {
+      "result_id": 17,
+      "question": "Thủ tục hành chính nào liên quan đến việc sáp nhập, chia, tách các cơ sở giáo dục được thiết kế đặc biệt cho người khuyết tật và được phép hoạt động theo các điều kiện quy định tại Điều 5, 17, 27 của Nghị định số 125/2024/NĐ-CP?",
+      "ground_truth": "Sáp nhập, chia, tách trường dành cho người khuyết tật",
+      "prediction": "Sáp nhập, chia, tách trường dành cho người khuyết tật",
+      "answer_metrics": {
+        "accuracy": 1.0,
+        "em": true,
+        "f1": 1.0,
+        "acc_dagger": 1
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 1.0
+      },
+      "latency": 3.023207902908325
+    },
+    {
+      "result_id": 18,
+      "question": "Mã thủ tục hành chính cho việc miễn lãi chậm nộp đối với một quỹ trung ương mà các doanh nghiệp có thể được xem xét miễn lãi chậm nộp theo các điều kiện cụ thể là gì?",
+      "ground_truth": "3.000214",
+      "prediction": "3.213",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 1.0
+      },
+      "latency": 13.038104057312012
+    },
+    {
+      "result_id": 19,
+      "question": "Cơ quan chịu trách nhiệm cấp lại giấy phép cung cấp dịch vụ hàng không trong 3 ngày làm việc khi giấy phép bị mất, rách, hỏng, cần bao lâu để cấp, gia hạn, hoặc công nhận Giấy chứng nhận đủ điều kiện bay sau khi nhận hồ sơ hợp lệ?",
+      "ground_truth": "20 Ngày",
+      "prediction": "7 ngày làm việc",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0.3333333333333333,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 1.0
+      },
+      "latency": 2.460843086242676
+    },
+    {
+      "result_id": 20,
+      "question": "Cơ quan có thẩm quyền thẩm định và cấp giấy phép xuất nhập khẩu sản phẩm mật mã dân sự trong vòng 7 ngày làm việc, thì cơ quan đó có bao nhiêu ngày để trả lời bằng văn bản khi Bộ Khoa học và Công nghệ đề nghị phối hợp thẩm tra hồ sơ cấp lại giấy phép kinh doanh dịch vụ tin cậy?",
+      "ground_truth": "20 ngày",
+      "prediction": "10 ngày",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0.5,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 1.0
+      },
+      "latency": 3.2496581077575684
+    },
+    {
+      "result_id": 21,
+      "question": "Đối với loại hình hiện diện tổ chức mà các doanh nghiệp dịch vụ lữ hành nước ngoài được cấp phép thành lập tại Việt Nam khi đáp ứng các điều kiện cụ thể, thời gian tối đa để cơ quan cấp phép cấp hoặc từ chối giấy phép là bao nhiêu?",
+      "ground_truth": "7 Ngày làm việc",
+      "prediction": "7 ngày làm việc",
+      "answer_metrics": {
+        "accuracy": 1.0,
+        "em": true,
+        "f1": 1.0,
+        "acc_dagger": 1
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 1.0
+      },
+      "latency": 2.6534626483917236
+    },
+    {
+      "result_id": 22,
+      "question": "Mã thủ tục hành chính cho phép người nước ngoài nghiên cứu di sản văn hóa phi vật thể là gì, nếu cơ quan thực hiện thủ tục đó cũng là cơ quan xử lý thông báo về việc tổ chức đoàn người quảng cáo?",
+      "ground_truth": "1.003838",
+      "prediction": "1.3838.0.0.0.H26",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 0.0
+      },
+      "latency": 2.6747963428497314
+    },
+    {
+      "result_id": 23,
+      "question": "Theo căn cứ pháp lý của thủ tục cấp giấy phép xuất bản thêm ấn phẩm báo chí, tên đầy đủ của nghị định ban hành ngày 12 tháng 6 năm 2025 quy định mẫu giấy phép xuất bản đặc biệt theo Mẫu số 07 tại Phụ lục 2 là gì?",
+      "ground_truth": "Nghị định quy định về phân quyền, phân cấp trong lĩnh vực văn hóa, thể thao và du lịch",
+      "prediction": "Nghị định số 138/2025/NĐ-CP",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0.17391304347826086,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 1.0
+      },
+      "latency": 3.2059953212738037
+    },
+    {
+      "result_id": 24,
+      "question": "Phí cho yêu cầu quan trọng đối với giấy tờ nước ngoài để đăng ký hộ tịch tại Việt Nam là bao nhiêu khi nộp trực tiếp từ 1 đến 4 giấy tờ?",
+      "ground_truth": "30000 Đồng",
+      "prediction": "Phí cho yêu cầu quan trọng đối với giấy tờ nước ngoài để đăng ký hộ tịch tại Việt Nam khi nộp trực tiếp từ 1 đến 4 giấy tờ là Phí : (Loại thị thực có giá t...",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 0.0
+      },
+      "latency": 3.6167678833007812
+    },
+    {
+      "result_id": 25,
+      "question": "Mã thủ tục hành chính để cấp giấy chứng nhận kiểm dịch thực vật nhập khẩu và kiểm tra an toàn thực phẩm hàng hóa có nguồn gốc thực vật nhập khẩu là gì, khi thủ tục này được thực hiện bởi cơ quan chịu trách nhiệm cấp giấy chứng nhận kiểm dịch thực vật xuất khẩu và tái xuất khẩu?",
+      "ground_truth": "1.004038",
+      "prediction": "2.1046",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 1.0
+      },
+      "latency": 4.929111480712891
+    },
+    {
+      "result_id": 26,
+      "question": "Thủ tục hành chính nào có thời gian giải quyết 30 ngày làm việc, dựa trên Thông tư số 06/2016/TT-BGDĐT, và do cơ quan trung ương chịu trách nhiệm quản lý việc cử cán bộ đi công tác nước ngoài theo Thông tư số 17/2014/TT-BGDĐT thực hiện?",
+      "ground_truth": "Cử đi học nước ngoài",
+      "prediction": "Cử đoàn ra công tác ngắn hạn tại nước ngoài",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0.4,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 1.0
+      },
+      "latency": 3.768761157989502
+    },
+    {
+      "result_id": 27,
+      "question": "Mức phí để cấp Giấy xác nhận đủ điều kiện sử dụng làm thực phẩm cho loại sinh vật mà kết quả khảo nghiệm của nó được công nhận theo thủ tục hành chính là bao nhiêu?",
+      "ground_truth": "105.000.000 Đồng",
+      "prediction": "Không có thông tin về mức phí trong tài liệu được cung cấp",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 0.0
+      },
+      "latency": 2.642838716506958
+    },
+    {
+      "result_id": 28,
+      "question": "Một tổ chức mà người đứng đầu cần có bằng đại học trở lên về các ngành như tâm lý học hoặc luật, có đủ sức khỏe và chưa từng bị truy cứu trách nhiệm hình sự hoặc xử phạt vi phạm hành chính trong lĩnh vực phòng, chống bạo lực gia đình, thì khi tổ chức này thay đổi người đứng đầu, cơ quan tiếp nhận hồ sơ có bao nhiêu ngày làm việc để cấp đổi giấy chứng nhận đăng ký?",
+      "ground_truth": "10 Ngày làm việc",
+      "prediction": "5 ngày làm việc",
+      "answer_metrics": {
+        "accuracy": 0.0,
+        "em": false,
+        "f1": 0.75,
+        "acc_dagger": 0
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 0.0
+      },
+      "latency": 2.4893290996551514
+    },
+    {
+      "result_id": 29,
+      "question": "Để hỗ trợ các hộ dân mua trả chậm nền nhà và nhà ở tại các khu vực thường xuyên ngập lũ, thủ tục hành chính nào được áp dụng để phê duyệt cho vay nhà ở đối với doanh nghiệp xây dựng nhà bán trả chậm cho hộ dân?",
+      "ground_truth": "Thủ tục phê duyệt cho vay nhà ở vùng thường xuyên ngập lũ đồng bằng sông Cửu Long đối với Doanh nghiệp xây dựng nhà bán trả chậm cho hộ dân",
+      "prediction": "Thủ tục phê duyệt cho vay nhà ở vùng thường xuyên ngập lũ đồng bằng sông Cửu Long đối với Doanh nghiệp xây dựng nhà bán trả chậm cho hộ dân",
+      "answer_metrics": {
+        "accuracy": 1.0,
+        "em": true,
+        "f1": 1.0,
+        "acc_dagger": 1
+      },
+      "retrieval_metrics": {
+        "recall_at_3": 1.0
+      },
+      "latency": 3.4769880771636963
+    }
+  ]
+}

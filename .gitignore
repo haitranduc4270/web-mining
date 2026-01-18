@@ -2,3 +2,10 @@
 faiss/faiss_index*
 result_iter/*
 faiss/filted/*
+web-minning/__pycache__/*
+# every python file in __pycache__
+__pycache__/**/*.py
+result_iter_1/*
+result_iter_2/*
+result_iter_3/*
+
